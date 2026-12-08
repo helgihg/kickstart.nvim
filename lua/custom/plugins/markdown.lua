@@ -47,14 +47,6 @@ return {
         vim.opt_local.formatoptions:remove 't'
         vim.wo.wrap = true
         vim.wo.linebreak = true
-
-        -- Build the TOC layout automatically once the buffer is ready.
-        -- Deferred via schedule so the FileType event finishes settling first.
-        vim.schedule(function()
-          if vim.api.nvim_buf_is_valid(ev.buf) then
-            vim.cmd 'Toc'
-          end
-        end)
       end,
     })
   end,
